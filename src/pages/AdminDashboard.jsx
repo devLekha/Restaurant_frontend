@@ -4,7 +4,7 @@ import api from "../services/api";
 const emptyForm = {
   name: "",
   ingredients: "",
-  allergens: "",
+ // allergens: "",
   price: ""
 };
 
@@ -46,10 +46,10 @@ export default function AdminDashboard() {
         .split(",")
         .map((item) => item.trim())
         .filter(Boolean),
-      allergens: form.allergens
-        .split(",")
-        .map((item) => item.trim())
-        .filter(Boolean),
+      // allergens: form.allergens
+      //   .split(",")
+      //   .map((item) => item.trim())
+      //   .filter(Boolean),
       price
     };
 
@@ -82,7 +82,7 @@ export default function AdminDashboard() {
     setForm({
       name: recipe.name,
       ingredients: recipe.ingredients.join(", "),
-      allergens: recipe.allergens.join(", "),
+      //allergens: recipe.allergens.join(", "),
       price: String(recipe.price)
     });
   };
@@ -122,13 +122,13 @@ export default function AdminDashboard() {
           required
         />
 
-        <input
+        {/* <input
           placeholder="Allergens (comma separated)"
           value={form.allergens}
           onChange={(e) =>
             setForm({ ...form, allergens: e.target.value })
           }
-        />
+        /> */}
 
         <input
           type="number"
